@@ -19,20 +19,23 @@ The Caliper Keyboard architecture can be broken into several subsystems.
 Each of these subsystem will be discussed in detail next.
 
 ### Zephyr RTOS
-The Zephyr RTOS receives control at POR, and calls all statically-defined thread instances. There are three threads in caliper_keyboard:
-* main_thread -- general caliper_keyboard firmware initialization.
-* caliper_backend -- backend interrupt processing for reading caliper data.
-* ble_base_thread -- BLE-specific initialization and battery Level monitoring and notifications.
+The Zephyr RTOS receives control at POR, and calls all statically-defined thread instances.   
+There are three threads in caliper_keyboard:
+* **main_thread** -- general caliper_keyboard firmware initialization.
+* **caliper_backend** -- backend interrupt processing for reading caliper data.
+* **ble_base_thread** -- BLE-specific initialization and battery Level monitoring and notifications.
 
 ### Bluetooth Low-Energy
-This subsystem begins during system initialization. An advertisement/scan packet is constructed and activated, thus announcing the   availability of "Caliper Keyboard". The caliper_keyboard BLE base continues to advertise until a remote host initiates a Connect sequence. To initiate a connection to caliper_keyboard, open the remote host's Bluetooth setting applet and select "Caliper Keyboard".  This connect sequence will exchange run-time parameters between the host and caliper_keyboard, including security options.  At this point the caliper_keyboard BLE session is idle, waiting for a "Snapshot" button-press event .
+This subsystem begins during system initialization. An advertisement/scan packet is constructed and activated, thus announcing the   availability of "**Caliper Keyboard**". The caliper_keyboard BLE base continues to advertise until a remote host initiates a Connect sequence. To initiate a connection to caliper_keyboard, open the remote host's Bluetooth setting applet and select "**Caliper Keyboard**".  This connect sequence will exchange run-time parameters between the host and caliper_keyboard, including security options.
+During this connect sequence, caliper_keyboard declares itself as a HOG (HID Over GATT) device, e.g. a keyboard emulation. At this point the caliper_keyboard BLE session continue in a ready state, waiting for a "**Snapshot**" button-press event.
 
 ### Keyboard (HOG)
+The HOG keyboard functions receive the "**Snapshot**" event from the Button subsystem. It calls the caliper subsystem to read the binary value from the next available caliper data frame. With the returned binary value, the keyboard creates and formats a character string. The next steps are to serialize the characters in the string over the BLE notification attribute (CCC). Each character in the string must be translated into a HID-specific key-press encoding, followed by a key-release encoding, and then wait for that two-part key sequence to complete before processing the next character in the string. This mechanism is necessary to prevent the limited transmit buffers in the Zephyr BLE subsystem from being overrun.
 
 ### Caliper
 
 ### Button
-The Button subsystem defines the momentary-type, push-button switch(es) and handles processing their input. When the Snapshot button is press (BUTTON 1 on the Nordic boards), then a Button event is send to the Event Manager subsystem. Note that switch-debounce is handled by the Zephyr RTOS switch driver.
+The Button subsystem defines the momentary-type, push-button switch(es) and handles processing their input. When the Snapshot button is press ("BUTTON 1" on the Nordic boards), then a Button event is send to the Event Manager subsystem. Note that switch-debounce is handled by the Zephyr RTOS switch driver.
 
 ### Event Management
 
