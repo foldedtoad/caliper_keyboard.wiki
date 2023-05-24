@@ -31,14 +31,11 @@ Each of these subsystem will be discussed in detail next.
 ### Watchdog 
 
 
-
 ## Various Caliper Interface Protocols
 There are three variations of caliper interface protocols;
 * Cheap calipers, mostly from China, which support the latest protocol: one "Relative" measurement in a 24+1-bit frames.
 * "Absolute + Relative" measurement calipers, two 24-bit measurements in one frame. 
 * Mitutoyo-type calipers use a completely different protocol, which is beyond the scope of this project.
-
-## Caliper [BOM and Tool List](../master/CALIPER_BOM_TOOLS.md).
 
 ## Some Factoids
 
