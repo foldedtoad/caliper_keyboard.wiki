@@ -16,6 +16,8 @@ The Caliper Keyboard architecture can be broken into several subsystems.
 * **Event Management:** Receive button events, gather caliper value, build string and send string as keyboard input host.
 * **Watchdog:** Insures any critical errors are detected and reset/restart system.
 
+![here](https://github.com/foldedtoad/caliper_keyboard/blob/master/images/caliper_keyboard_overview.png)
+
 Each of these subsystem will be discussed in detail next.
 
 ### Zephyr RTOS
