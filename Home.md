@@ -37,11 +37,15 @@ The HOG keyboard functions receive the "**Snapshot**" event from the Button subs
 ### Caliper
 The Caliper subsystem has three component functions: Initialization, Interrupt and Backend Processing, and Read-Data  .  
 The Initialization function instantiated the hardware I/O pins used by caliper_keyboard: **CLOCK** and **DATA**.
-These pins are defined in a custom *.overlay file, and made available to the firmware though the Zephyr system Device Tree Structure (DTS).  
-(**NOTE:** A third pin, **TEST**, has been defined, for testing with logic-analyzer: normally it's unused/undefined.)  
+These pins are defined in a custom *.overlay file, and made available to the firmware though the Zephyr system Device Tree Structure (DTS). 
+(**NOTE:** A third pin, **TEST**, has been defined, for testing with logic-analyzer: normally it's unused/undefined.) 
 The final step in Initialization is to define the **CLOCK** pin as an interrupt source, along with its interrupt handler routine.  
 
-When requested to read the caliper, the _caliper_read_value_ function enables interrupts from the **CLOCK** pin: the falling edge of the start of the next data frame will generate an interrupt. The interrupt routine will then signal the _caliper_backend_ thread's semaphore to wake and process the remainder of the data frame.  This is necessary to allow other Zephyr systems to not be starved for CPU resources: in particular the Bluetooth subsystem.
+When requested to read the caliper, the _caliper_read_value_ function enables interrupts from the **CLOCK** pin: the falling edge of the start of the next data frame will generate an interrupt. The interrupt routine will then signal the _caliper_backend_ thread's semaphore to wake and process the remainder of the data frame.  This is necessary to allow other Zephyr systems to not be starved for CPU resources. In particular the Bluetooth subsystem seems to particularly sensitive.  
+
+The backend processing consists mainly of a 24-iteration loop, which polls the CLOCK pin to detect a falling-edge (High-to-Low) logic level change. This falling-edge condition indicates that DATA pin should be read for a single bit value.  The full 24-cycles will accumulate all the bits as they are read, forming a 24-bit **Frame** in a 32-bit integer.  The first 16-bits are the caliper data value as a signed short, while the 21-bit indicates the sign (+/-) of the value. Oddly, the other bits in the 
+
+Note: The **CLOCK** line appears in logic analyzer as as 24-bit frame divided into six 4-bit (nibble) subframes. 
 
 
 ### Button
