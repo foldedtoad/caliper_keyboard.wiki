@@ -35,6 +35,14 @@ During this connect sequence, caliper_keyboard declares itself as a HOG (HID Ove
 The HOG keyboard functions receive the "**Snapshot**" event from the Button subsystem. It calls the caliper subsystem to read the binary value from the next available caliper data frame. With the returned binary value, the keyboard creates and formats a character string. The next steps are to serialize the characters in the string over the BLE notification attribute (CCC). Each character in the string must be translated into a HID-specific key-press encoding, followed by a key-release encoding, and then wait for that two-part key sequence to complete before processing the next character in the string. This mechanism is necessary to prevent the limited transmit buffers in the Zephyr BLE subsystem from being overrun.
 
 ### Caliper
+The Caliper subsystem has three component functions: Initialization, Interrupt and Backend Processing, and Read-Data  .  
+The Initialization function instantiated the hardware I/O pins used by caliper_keyboard: **CLOCK** and **DATA**.
+These pins are defined in a custom *.overlay file, and made available to the firmware though the Zephyr system Device Tree Structure (DTS).  
+(**NOTE:** A third pin, **TEST**, has been defined, for testing with logic-analyzer: normally it's unused/undefined.)  
+The final step in Initialization is to define the **CLOCK** pin as an interrupt source, along with its interrupt handler routine.  
+
+When requested to read the caliper, the _caliper_read_value_ function enables interrupts from the **CLOCK** pin: the falling edge of the start of the next data frame will generate an interrupt. The interrupt routine will then signal the _caliper_backend_ thread's semaphore to wake and process the remainder of the data frame.  This is necessary to allow other Zephyr systems to not be starved for CPU resources: in particular the Bluetooth subsystem.
+
 
 ### Button
 The Button subsystem defines the momentary-type, push-button switch(es) and handles processing their input. When the Snapshot button is press ("BUTTON 1" on the Nordic boards), then a Button event is send to the Event Manager subsystem. Note that switch-debounce is handled by the Zephyr RTOS switch driver.
