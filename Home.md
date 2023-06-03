@@ -50,6 +50,10 @@ There is another oddity in the way the standard-in-effect (Imperial/inch or Metr
 **Note:** The **CLOCK** line appears in logic analyzer as as 24-bit frame divided into six 4-bit (nibble) subframes.  
 **Note:** The first three bits of the 16-bit caliper value are ignored, as they are jitter in the sensor of the caliper. 
 
+![here](https://github.com/foldedtoad/caliper_keyboard/blob/master/images/caliper_frame.png)  
+Above is a example of a frame which has been decoded (in red).  
+**Note:** The "divide by 2" is a magic number: it just works.
+
 
 ### Button
 The Button subsystem defines the momentary-type, push-button switch(es) and handles processing their input. When the Snapshot button is press ("BUTTON 1" on the Nordic boards), then a Button event is send to the Event Manager subsystem. Note that switch-debounce is handled by the Zephyr RTOS switch driver.
