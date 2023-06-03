@@ -43,9 +43,12 @@ The final step in Initialization is to define the **CLOCK** pin as an interrupt 
 
 When requested to read the caliper, the _caliper_read_value_ function enables interrupts from the **CLOCK** pin: the falling edge of the start of the next data frame will generate an interrupt. The interrupt routine will then signal the _caliper_backend_ thread's semaphore to wake and process the remainder of the data frame.  This is necessary to allow other Zephyr systems to not be starved for CPU resources. In particular the Bluetooth subsystem seems to particularly sensitive.  
 
-The backend processing consists mainly of a 24-iteration loop, which polls the CLOCK pin to detect a falling-edge (High-to-Low) logic level change. This falling-edge condition indicates that DATA pin should be read for a single bit value.  The full 24-cycles will accumulate all the bits as they are read, forming a 24-bit **Frame** in a 32-bit integer.  The first 16-bits are the caliper data value as a signed short, while the 21-bit indicates the sign (+/-) of the value. Oddly, the other bits in the 
+The backend processing consists mainly of a 24-iteration loop, which polls the CLOCK pin to detect a falling-edge (High-to-Low) logic level change. This falling-edge condition indicates that DATA pin should be read for a single bit value.  The full 24-cycles will accumulate all the bits as they are read, forming a 24-bit **Frame** are held in a 32-bit integer.  The first 16-bits are the caliper data value as a signed short, while the 21-bit indicates the sign (+/-) of the value. Oddly, the other bits in the frame are undefined/unused.
 
-Note: The **CLOCK** line appears in logic analyzer as as 24-bit frame divided into six 4-bit (nibble) subframes. 
+There is another oddity in the way the standard-in-effect (Imperial/inch or Metric/mm) is indicated. The final state of the **DATA** line after the **CLOCK** has stopped indicates the standard in uses. In other words, the standard is determined, out-of-frame, by sampling the **DATA** line after a 280 micro-second delay. If the **DATA** line is High, then the standard Metric indicated, but if the **DATA** is Low, Imperial is indicated.
+
+**Note:** The **CLOCK** line appears in logic analyzer as as 24-bit frame divided into six 4-bit (nibble) subframes.  
+**Note:** The first three bits of the 16-bit caliper value are ignored, as they are jitter in the sensor of the caliper. 
 
 
 ### Button
