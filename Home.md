@@ -41,16 +41,16 @@ These pins are defined in a custom *.overlay file, and made available to the fir
 (**NOTE:** A third pin, **TEST**, has been defined, for testing with logic-analyzer: normally it's unused/undefined.) 
 The final step in Initialization is to define the **CLOCK** pin as an interrupt source, along with its interrupt handler routine.  
 
-When requested to read the caliper, the _caliper_read_value_ function enables interrupts from the **CLOCK** pin: the falling edge of the start of the next data frame will generate an interrupt. The interrupt routine will then signal the _caliper_backend_ thread's semaphore to wake and process the remainder of the data frame.  This is necessary to allow other Zephyr systems to not be starved for CPU resources. In particular the Bluetooth subsystem seems to particularly sensitive.  
+When requested to read the caliper, the _caliper_read_value_ function enables interrupts from the **CLOCK** pin: the falling edge of the start of the next data frame will generate an interrupt. The interrupt routine will then signal the _caliper_backend_ thread's semaphore to wake and process the remainder of the data frame.  This is necessary to allow other Zephyr systems to not be starved for CPU resources. In particular the Bluetooth subsystem seems to particularly sensitive. The _caliper_read_value_ function then waits on the _caliper_read_done_sem_ semaphore, which will triggered by the _caliper_backend_ upon completing the value processing. 
 
-The backend processing consists mainly of a 24-iteration loop, which polls the CLOCK pin to detect a falling-edge (High-to-Low) logic level change. This falling-edge condition indicates that DATA pin should be read for a single bit value.  The full 24-cycles will accumulate all the bits as they are read, forming a 24-bit **Frame** are held in a 32-bit integer.  The first 16-bits are the caliper data value as a signed short, while the 21-bit indicates the sign (+/-) of the value. Oddly, the other bits in the frame are undefined/unused.
+The _caliper_backend_ processing consists of a 24-iteration loop, which polls the **CLOCK** pin to detect a falling-edge (High-to-Low) logic level change. This falling-edge condition indicates that **DATA** pin should be read for a single bit value.  The full 24-cycles will accumulate all the bits as they are read, forming a 24-bit **Frame**, which is held in a 32-bit integer.  The first 16-bits are the caliper data value as a signed short, while the 21-bit indicates the sign (+/-) of the value. Oddly, the other bits in the frame are undefined/unused.
 
 There is another oddity in the way the standard-in-effect (Imperial/inch or Metric/mm) is indicated. The final state of the **DATA** line after the **CLOCK** has stopped indicates the standard in uses. In other words, the standard is determined, out-of-frame, by sampling the **DATA** line after a 280 micro-second delay. If the **DATA** line is High, then the standard Metric indicated, but if the **DATA** is Low, Imperial is indicated.
 
 **Note:** The **CLOCK** line appears in logic analyzer as as 24-bit frame divided into six 4-bit (nibble) subframes.  
 **Note:** The first three bits of the 16-bit caliper value are ignored, as they are jitter in the sensor of the caliper. 
 
-![here](https://github.com/foldedtoad/caliper_keyboard/blob/master/images/caliper_frame.png)  
+![here](https://github.com/foldedtoad/caliper_keyboard/blob/master/images/caliper_frame.png)    
 Above is a example of a frame which has been decoded (in red).  
 **Note:** The "divide by 2" is a magic number: it just works.
 
