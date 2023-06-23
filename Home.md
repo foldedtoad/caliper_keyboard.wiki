@@ -60,7 +60,21 @@ The Button subsystem defines the momentary-type, push-button switch(es) and hand
 
 ### Event Management
 
+## Other Subsystems
+
+### Shell  
+The shell subsystem provides a remote terminal interface to retrieve information and set parameters for the Caliper system.  
+Any reasonable terminal emulation may be used.
+Minicom was primarily used for development on Ubuntu: 115200 8N1.  
+Hit the **tab** key to see a list of commands.
+
+### Settings  
+This allows for persistent run-time settings.  The current saved settings are...
+* line_end: Newline (\n\0) or ASCIIz (\0)  
+* standard: include standard (mm or inch literal) or exclude appended to value data.
+
 ### Watchdog 
+Detects any system hung state and reboot system. Interestingly, the remote user is often unaware of this situation. Is this good, bad or ugly?
 
    
 ## Various Caliper Interface Protocols
