@@ -66,9 +66,13 @@ The Button subsystem defines the momentary-type, push-button switch(es) and hand
 
 ### Shell  
 The shell subsystem provides a remote terminal interface to retrieve information and set parameters for the Caliper system.  
-Any reasonable terminal emulation may be used.
-Minicom was primarily used for development on Ubuntu: 115200 8N1.  
-Hit the **tab** key to see a list of commands.
+Any reasonable terminal emulation may be used.  Minicom was primarily used for development on Ubuntu: 115200 8N1.  A USB-to-Serial adapter should be used to connect the host PC system.  On the PCA10056 board, the header labeled P24 has the TX/RX/GND pin
+
+* TX  --> P0.24
+* RX  --> P0.25
+* GND --> GND
+  
+Once connected, hit the **tab** key to see a list of commands.
 
 ### Settings  
 This allows for persistent run-time settings.  The current saved settings are...
