@@ -2,8 +2,8 @@
 
 This project's goal is to provide a remote interface to the various cheap Digital Calipers: below is a photo of one such product.  
 This project's firmware is being developed on Zephyr Version 3.4.99 (updated June 23, 2023).
-The Nordic nRF52 series Development Kits are the target hardware platform: PCA10040 (nRF52832) and PCA10056 (nRF52840).
-These two boards are use for early development; there will be new board specifically designed to be affixed to the back of a caliper.
+The Nordic nRF52 series Development Kits are the target hardware platform: PCA10056 (nRF52840).
+This board is used for early development; there will be new board specifically designed to be affixed to the back of a caliper.
 This new board is named **nrf52840_caliper**.
 
 
@@ -61,12 +61,14 @@ Above is a example of a frame which has been decoded (in red).
 The Button subsystem defines the momentary-type, push-button switch(es) and handles processing their input. When the Snapshot button is press ("BUTTON 1" on the Nordic boards), then a Button event is send to the Event Manager subsystem. Note that switch-debounce is handled by the Zephyr RTOS switch driver.
 
 ### Event Management
+(section in progress)  
 
+  
 ## Other Subsystems
 
 ### Shell  
 The shell subsystem provides a remote terminal interface to retrieve information and set parameters for the Caliper system.  
-Any reasonable terminal emulation may be used.  Minicom was primarily used for development on Ubuntu: 115200 8N1.  A USB-to-Serial adapter should be used to connect the host PC system.  On the PCA10056 board, the header labeled P24 has the TX/RX/GND pin
+Any reasonable terminal emulation may be used.  Minicom was primarily used for development on Ubuntu: 115200 8N1.  A USB-to-Serial adapter should be used to connect the host PC system.  On the PCA10056 board, the header labeled P24 has the TX/RX/GND pins.
 
 * TX  --> P0.24
 * RX  --> P0.25
