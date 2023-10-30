@@ -1,7 +1,7 @@
 # Caliper Keyboard - Digital Caliper Data Over Bluetooth
 
 This project's goal is to provide a remote interface to the various cheap Digital Calipers: below is a photo of one such product.  
-This project's firmware is being developed on Zephyr Version 3.4.99 (updated June 23, 2023).
+This project's firmware is being developed on Zephyr Version 3.5.99 (updated June 23, 2023).
 The Nordic nRF52 series Development Kits are the target hardware platform: PCA10056 (nRF52840).
 This board is used for early development; there will be new board specifically designed to be affixed to the back of a caliper.
 This new board is named **nrf52840_caliper**.
