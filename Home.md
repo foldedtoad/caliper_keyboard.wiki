@@ -36,6 +36,14 @@ During this connect sequence, caliper_keyboard declares itself as a HOG (HID Ove
 ### Keyboard (HOG - HID Over GATT)
 The HOG keyboard functions receive the "**Snapshot**" event from the Button subsystem. It calls the caliper subsystem to read the binary value from the next available caliper data frame. With the returned binary value, the keyboard creates and formats a character string. The next steps are to serialize the characters in the string over the BLE notification attribute (CCC). Each character in the string must be translated into a HID-specific key-press encoding, followed by a key-release encoding, and then wait for that two-part key sequence to complete before processing the next character in the string. This mechanism is necessary to prevent the limited transmit buffers in the Zephyr BLE subsystem from being overrun.
 
+### Framer
+Upon a Snapshot event, the Framer will detect the caliper's interframe gap, so to insure the Caliper function will start decoding on a 
+at the start of a frame, and not in the middle of a frame.
+The Framer process is running at a low priority, thereby allowing the Bluetooth process to gain control (interrupt) when it needs to.
+It will trigger the Caliper function when it successfully finds a interframe gap or a timeout expires (~1s).  
+
+The Caliper function, below, will run with interrupts turned off, so as to insure proper decoding of the bits coming in from the caliper device.
+
 ### Caliper
 The Caliper subsystem has three component functions: Initialization, Interrupt and Backend Processing, and Read-Data  .  
 The Initialization function instantiated the hardware I/O pins used by caliper_keyboard: **CLOCK** and **DATA**.
