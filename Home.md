@@ -30,11 +30,11 @@ There are three threads in caliper_keyboard:
 * **ble_base_thread** -- BLE-specific initialization and battery Level monitoring and notifications.
 
 ### Bluetooth Low-Energy (BLE)
-This subsystem begins during system initialization. An advertisement/scan packet is constructed and activated, thus announcing the   availability of "**Caliper Keyboard**". The caliper_keyboard BLE base continues to advertise until a remote host initiates a Connect sequence. To initiate a connection to caliper_keyboard, open the remote host's Bluetooth setting applet and select "**Caliper Keyboard**".  This connect sequence will exchange run-time parameters between the host and caliper_keyboard, including security options.
+This module begins during system initialization. An advertisement/scan packet is constructed and activated, thus announcing the   availability of "**Caliper Keyboard**". The caliper_keyboard BLE base continues to advertise until a remote host initiates a Connect sequence. To initiate a connection to caliper_keyboard, open the remote host's Bluetooth setting applet and select "**Caliper Keyboard**".  This connect sequence will exchange run-time parameters between the host and caliper_keyboard, including security options.
 During this connect sequence, caliper_keyboard declares itself as a HOG (HID Over GATT) device, e.g. a keyboard emulation. At this point the caliper_keyboard BLE session continue in a ready state, waiting for a "**Snapshot**" button-press event.
 
 ### Keyboard (HOG - HID Over GATT)
-The HOG keyboard functions receive the "**Snapshot**" event from the Button subsystem. It calls the caliper subsystem to read the binary value from the next available caliper data frame. With the returned binary value, the keyboard creates and formats a character string. The next steps are to serialize the characters in the string over the BLE notification attribute (CCC). Each character in the string must be translated into a HID-specific key-press encoding, followed by a key-release encoding, and then wait for that two-part key sequence to complete before processing the next character in the string. This mechanism is necessary to prevent the limited transmit buffers in the Zephyr BLE subsystem from being overrun.
+The HOG keyboard module receive the "**Snapshot**" event from the Button subsystem. It calls the caliper subsystem to read the binary value from the next available caliper data frame. With the returned binary value, the keyboard creates and formats a character string. The next steps are to serialize the characters in the string over the BLE notification attribute (CCC). Each character in the string must be translated into a HID-specific key-press encoding, followed by a key-release encoding, and then wait for that two-part key sequence to complete before processing the next character in the string. This mechanism is necessary to prevent the limited transmit buffers in the Zephyr BLE subsystem from being overrun.
 
 ### Framer
 Upon a Snapshot event, the Framer will detect the caliper's interframe gap, so to insure the Caliper function will start decoding on a 
@@ -45,7 +45,7 @@ It will trigger the Caliper function when it successfully finds a interframe gap
 **NOTE:** The Caliper function, below, will run with interrupts turned off, so as to insure proper decoding of the bits coming in from the caliper device.
 
 ### Caliper
-The Caliper subsystem has three component functions: Initialization, Interrupt and Backend Processing, and Read-Data  .  
+The Caliper module has three component functions: Initialization, Interrupt and Backend Processing, and Read-Data  .  
 The Initialization function instantiated the hardware I/O pins used by caliper_keyboard: **CLOCK** and **DATA**.
 These pins are defined in a custom *.overlay file, and made available to the firmware though the Zephyr system Device Tree Structure (DTS). 
 (**NOTE:** A third pin, **TEST**, has been defined, for testing with logic-analyzer: normally it's unused/undefined.) 
@@ -66,7 +66,7 @@ Above is a example of a frame which has been decoded (in red).
 
 
 ### Button
-The Button subsystem defines the momentary-type, push-button switch(es) and handles processing their input. When the Snapshot button is press ("BUTTON 1" on the Nordic boards), then a Button event is send to the Event Manager subsystem. Note that switch-debounce is handled by the Zephyr RTOS switch driver.
+The Button module defines the momentary-type, push-button switch(es) and handles processing their input. When the Snapshot button is press ("BUTTON 1" on the Nordic boards), then a Button event is send to the Event Manager subsystem. Note that switch-debounce is handled by the Zephyr RTOS switch driver.
 
 ### Event Management
 The Event Manager module handles routing of events to subscribers.  The current types of events are listed below.  
@@ -80,7 +80,7 @@ The Event Manager module handles routing of events to subscribers.  The current 
 ## Other Subsystems
 
 ### Shell  
-The shell subsystem provides a remote terminal interface to retrieve information and set parameters for the Caliper system.  
+The shell module provides a remote terminal interface to retrieve information and set parameters for the Caliper system.  
 Any reasonable terminal emulation may be used.  Minicom was primarily used for development on Ubuntu: 115200 8N1.  A USB-to-Serial adapter should be used to connect the host PC system.  On the PCA10056 board, the header labeled P24 has the TX/RX/GND pins.
 
 * TX  --> P0.24
@@ -118,6 +118,15 @@ The current Caliper subcommands are listed below.
 * **standard**: include standard (mm or inch literal) or exclude appended to value data.
 * **info**: Lists several pieces of information about the Caliper build and state.
 * **snap**: Initiate a snapshot event via the console.
+
+### Buzzer
+The Buzzer module provides audible feedback to various Caliper events.  
+Below is a list of sounds (tones) and their meaning.
+
+* **short-short-long** -- Startup tones.  
+* **short** -- Data was successful sent to the host.
+* **short-long** -- Caliper device powered off.
+* **short-short-long** -- No Bluetooth connection.
 
 ### Watchdog 
 Detects any system hung state and reboot system. Interestingly, the remote user is often unaware of this situation. Is this good, bad or ugly?
