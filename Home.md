@@ -42,7 +42,7 @@ at the start of a frame, and not in the middle of a frame.
 The Framer process is running at a low priority, thereby allowing the Bluetooth process to gain control (interrupt) when it needs to.
 It will trigger the Caliper function when it successfully finds a interframe gap or a timeout expires (~1s).  
 
-The Caliper function, below, will run with interrupts turned off, so as to insure proper decoding of the bits coming in from the caliper device.
+**NOTE:** The Caliper function, below, will run with interrupts turned off, so as to insure proper decoding of the bits coming in from the caliper device.
 
 ### Caliper
 The Caliper subsystem has three component functions: Initialization, Interrupt and Backend Processing, and Read-Data  .  
@@ -69,8 +69,13 @@ Above is a example of a frame which has been decoded (in red).
 The Button subsystem defines the momentary-type, push-button switch(es) and handles processing their input. When the Snapshot button is press ("BUTTON 1" on the Nordic boards), then a Button event is send to the Event Manager subsystem. Note that switch-debounce is handled by the Zephyr RTOS switch driver.
 
 ### Event Management
-(section in progress)  
+The Event Manager module handles routing of events to subscribers.  The current types of events are listed below.  
 
+ * Snapshot -- Initiate reading the caliper device and sending results over Bluetooth to host.
+ * Caliper-On/OFF -- Indicating caliper device is powered ON or OFF.
+ * Bluetooth-Connected/Disconnected -- Indicating the remote host is connected or disconnected.
+
+**NOTE:** The Event Manager module also formats the Snapshot resultant value into a character string.
   
 ## Other Subsystems
 
@@ -82,12 +87,37 @@ Any reasonable terminal emulation may be used.  Minicom was primarily used for d
 * RX  --> P0.25
 * GND --> GND
   
-Once connected, hit the **tab** key to see a list of commands.
 
-### Settings  
-This allows for persistent run-time settings.  The current saved settings are...
-* line_end: Newline (\n\0) or ASCIIz (\0)  
-* standard: include standard (mm or inch literal) or exclude appended to value data.
+### The Caliper Console Commands
+There are quite a few commands available via the shell, but only the Caliper commands will be described here.  
+See the Zephyr documentation for details the Zephy-provided commands.  
+
+The general format for Caliper shell commands is shown below.
+
+```
+    uart:~$ caliper <subcommand>
+```
+
+An example is shown below
+```
+    uart:~$ caliper info
+    ** Welcome to Caliper Keyboard
+    ** Built on Oct 29 2023 at 20:20:04
+    ** Board 'nrf52840_caliper'
+    ** Caliper OFF
+    ** BLE connected: no
+    ** Battery level: inactive
+    ** Parameters --
+    **   [line_end] NEWLINE
+    **   [standard] INCLUDE
+```
+
+The current Caliper subcommands are listed below.  
+
+* **line_end**: Newline (\n\0) or ASCIIz (\0)  
+* **standard**: include standard (mm or inch literal) or exclude appended to value data.
+* **info**: Lists several pieces of information about the Caliper build and state.
+* **snap**: Initiate a snapshot event via the console.
 
 ### Watchdog 
 Detects any system hung state and reboot system. Interestingly, the remote user is often unaware of this situation. Is this good, bad or ugly?
