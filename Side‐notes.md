@@ -1,2 +1,0 @@
-# Miscellaneous notes and ramblings
-
