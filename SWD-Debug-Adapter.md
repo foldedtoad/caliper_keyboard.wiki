@@ -1,6 +1,6 @@
 This page describes an adapter for the SWD-based debugging.  
 
-# Parts Requirements
+# Parts Required
 * 10x2-pin right-angle 0.10" pitch ribbon cable type IDC header. [example](https://www.digikey.com/en/products/detail/samtec-inc/TSW-110-08-G-D-RA/1101714).
 * 8x1-pin straight 0.10" pitch IDC header.
 * 8x1-Housings-Receptacle, 1.25mm connector [example](https://www.digikey.com/en/products/detail/molex/0510210800/242848?s=N4IgTCBcDaIO4FsCMB2MA2AtAOwCYgF0BfIA).
@@ -11,6 +11,10 @@ This page describes an adapter for the SWD-based debugging.
 * Fine wire - 30 gauge "wire-wrap" wire,
 * Wire wrap tool [example](https://www.digikey.com/en/products/detail/jonard-tools/WSU-30M/5986)
 * Crimping tool - small gauges [example](https://www.amazon.com/IWISS-IWS-3220M-Connector-0-03-0-52mm%C2%B2-Ratcheting/dp/B078WPT5M1).
+
+
+**NOTE** Wire wrapping is used as it allows for easy corrections during prototyping and one-off building. Once the wiring has been verified as correctly working (e.g. SWD debugging can be conducted), then the wires may optionally be soldered.  
+
 
 # Building the SWD-to-Caliper Adapter
 The Caliper board has an 8-pin connector on the bottom edge as can be seen on the left side of the photo below.  
