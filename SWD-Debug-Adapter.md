@@ -9,6 +9,7 @@ This page describes an adapter for the SWD-based debugging.
 * PCB perf-board, 0.10" pitch, with at least 20 holes on one edge.  20x15 holes would be sufficient.
 * Fine wire - 30 gauge "wire-wrap" wire,
 * Wire wrap tool [example](https://www.digikey.com/en/products/detail/jonard-tools/WSU-30M/5986)
+* Crimping tool - small gauges [example](https://www.amazon.com/IWISS-IWS-3220M-Connector-0-03-0-52mm%C2%B2-Ratcheting/dp/B078WPT5M1).
 
 # Building the SWD-to-Caliper Adapter
 The Caliper board has an 8-pin connector on the bottom edge as can be seen on the left side of the photo below.  
