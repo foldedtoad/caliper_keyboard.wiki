@@ -5,8 +5,9 @@ This page describes an adapter for the SWD-based debugging.
 * 8x1-pin straight 0.10" pitch IDC header.
 * 8x1-Housings-Receptacle, 1.25mm connector [example](https://www.digikey.com/en/products/detail/molex/0510210800/242848?s=N4IgTCBcDaIO4FsCMB2MA2AtAOwCYgF0BfIA).
 * Socket pins for above housing [example](https://www.digikey.com/en/products/detail/molex/0500798000/467822?s=N4IgTCBcDaIO4FsCMSAsYDGAXAtAOwBMQBdAXyA).
+* About 8" (20cm) of 30-gauge 8-strand flat cable.
 * About one foot (33cm) of 28-gauge 20-strand flat cable.
-* PCB perf-board, 0.10" pitch, with at least 20 holes on one edge.  20x15 holes would be sufficient.
+* PCB perf-board, 0.10" pitch, with at least 20 holes on one edge.  One with 20x15 holes would be sufficient.
 * Fine wire - 30 gauge "wire-wrap" wire,
 * Wire wrap tool [example](https://www.digikey.com/en/products/detail/jonard-tools/WSU-30M/5986)
 * Crimping tool - small gauges [example](https://www.amazon.com/IWISS-IWS-3220M-Connector-0-03-0-52mm%C2%B2-Ratcheting/dp/B078WPT5M1).
