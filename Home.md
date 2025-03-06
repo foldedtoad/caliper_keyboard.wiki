@@ -126,7 +126,7 @@ Below is a list of sounds (tones) and their meaning.
 * **short-short-long** -- Startup tones.  
 * **short** -- Data was successful sent to the host.
 * **short-long** -- Caliper device powered off.
-* **short-short-long** -- No Bluetooth connection.
+* **long-long-short** -- No Bluetooth connection.
 
 ### Watchdog 
 Detects any system hung state and reboot system. Interestingly, the remote user is often unaware of this situation. Is this good, bad or ugly?
